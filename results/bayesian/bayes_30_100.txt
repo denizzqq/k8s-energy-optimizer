@@ -1,0 +1,27 @@
+TeaStore Energy Optimization Report
+=================================
+
+Energy Consumption Improvement: 31.50%
+Baseline Energy: 55.1158 joules/s
+Optimized Energy: 37.7552 joules/s
+
+Configuration Changes:
+-----------------------
+buffer_size: 8192 → 42189 (+415.00%)
+thread_pool_size: 4 → 5 (+25.00%)
+cache_size: 1048576 → 1048576 (+0.00%)
+io_timeout: 300 → 395 (+31.67%)
+connection_pool_size: 10 → 10 (+0.00%)
+
+Performance Metrics:
+-------------------
+Baseline Response Time: 311.48 ms
+Optimized Response Time: 273.01 ms
+Response Time Change: -12.35%
+
+
+
+Energy_weight: 0.7
+Performance_weight: 0.3
+
+Report generated: 2025-05-01 16:21:47

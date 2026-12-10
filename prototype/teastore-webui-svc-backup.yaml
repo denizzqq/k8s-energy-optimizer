@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: teastore
+    meta.helm.sh/release-namespace: default
+  creationTimestamp: "2025-03-13T00:13:26Z"
+  labels:
+    app: teastore
+    app.kubernetes.io/instance: teastore
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: teastore
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: teastore-0.1.0
+    version: 1.4.0
+  name: teastore-webui
+  namespace: default
+  resourceVersion: "589677"
+  uid: db154282-da95-47f6-a812-29c72671c4f0
+spec:
+  clusterIP: 10.103.38.41
+  clusterIPs:
+  - 10.103.38.41
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http-webui
+    port: 80
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: teastore
+    run: teastore-webui
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

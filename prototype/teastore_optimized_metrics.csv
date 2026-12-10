@@ -1,0 +1,2 @@
+energy_consumption,cpu_usage,memory_usage,buffer_size,thread_pool_size,cache_size,io_timeout,connection_pool_size,timestamp,config_id
+0.05,3.2963395564123736,2603483136.0,8584.0,2.0,887218.0,676.0,10.0,2025-04-01T03:57:02.003356,optimized

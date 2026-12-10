@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: energy-optimizer
+  namespace: default
+spec:
+  selector:
+    app: energy-optimizer
+  ports:
+  - port: 80
+    targetPort: 8080
+  type: ClusterIP

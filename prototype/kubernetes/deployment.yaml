@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: energy-optimizer
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: energy-optimizer
+  template:
+    metadata:
+      labels:
+        app: energy-optimizer
+    spec:
+      serviceAccountName: energy-optimizer-sa
+      containers:
+      - name: energy-optimizer
+        image: energy-optimizer:latest
+        imagePullPolicy: Always
+        env:
+        - name: PROMETHEUS_URL
+          value: "http://prometheus-server.monitoring:9090"
+        - name: NAMESPACE
+          value: "default"
+        volumeMounts:
+        - name: config-volume
+          mountPath: /etc/config
+      volumes:
+      - name: config-volume
+        configMap:
+          name: energy-optimizer-config

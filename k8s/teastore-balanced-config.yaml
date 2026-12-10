@@ -1,0 +1,27 @@
+apiVersion: v1
+data:
+  CATALINA_OPTS: -Dorg.glassfish.jersey.client.ClientProperties.CONNECT_TIMEOUT=451
+    -Dorg.glassfish.jersey.client.ClientProperties.READ_TIMEOUT=4510 -Dorg.glassfish.jersey.client.ClientProperties.CHUNKED_ENCODING_SIZE=36454
+    -Dorg.glassfish.jersey.client.ClientProperties.ASYNC_THREADPOOL_SIZE=5 -Djersey.config.client.connectionPoolSize=10
+    -Djersey.config.client.cacheSize=1048576 -Xms524288k -Xmx1048576k
+  JAEGER_ENDPOINT: http://jaeger-query.observability.svc:14268/api/traces
+  JAEGER_REPORTER_LOG_SPANS: 'true'
+  JAEGER_SAMPLER_PARAM: '1'
+  JAEGER_SAMPLER_TYPE: const
+  JAEGER_SERVICE_NAME: teastore
+  JAVA_OPTS: -Dorg.glassfish.jersey.client.ClientProperties.CONNECT_TIMEOUT=451 -Dorg.glassfish.jersey.client.ClientProperties.READ_TIMEOUT=4510
+    -Dorg.glassfish.jersey.client.ClientProperties.CHUNKED_ENCODING_SIZE=36454 -Dorg.glassfish.jersey.client.ClientProperties.ASYNC_THREADPOOL_SIZE=5
+    -Djersey.config.client.connectionPoolSize=10 -Djersey.config.client.cacheSize=1048576
+    -Xms524288k -Xmx1048576k -javaagent:/otel/opentelemetry-javaagent.jar
+  OTEL_EXPORTER_JAEGER_ENDPOINT: http://jaeger-query.observability.svc:14268/api/traces
+  OTEL_SERVICE_NAME: teastore
+  OTEL_TRACES_EXPORTER: jaeger
+  TEASTORE_BUFFER_SIZE: '36454'
+  TEASTORE_CACHE_SIZE: '1048576'
+  TEASTORE_CONNECTION_POOL_SIZE: '10'
+  TEASTORE_IO_TIMEOUT: '451'
+  TEASTORE_THREAD_POOL_SIZE: '5'
+kind: ConfigMap
+metadata:
+  name: teastore-balanced-config
+  namespace: default

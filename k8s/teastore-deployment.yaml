@@ -1,0 +1,524 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"teastore","run":"teastore-auth"},"name":"teastore-auth","namespace":"default"},"spec":{"selector":{"matchLabels":{"app":"teastore","run":"teastore-auth"}},"template":{"metadata":{"labels":{"app":"teastore","run":"teastore-auth"}},"spec":{"containers":[{"env":[{"name":"HOST_NAME","value":"teastore-auth"},{"name":"REGISTRY_HOST","value":"teastore-registry"}],"image":"descartesresearch/teastore-auth","name":"teastore-auth","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2025-01-23T17:21:23Z"
+    generation: 1
+    labels:
+      app: teastore
+      run: teastore-auth
+    name: teastore-auth
+    namespace: default
+    resourceVersion: "484754"
+    uid: 2b54582e-8a5e-4565-80cc-1cc1e65ae7a2
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: teastore
+        run: teastore-auth
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: teastore
+          run: teastore-auth
+      spec:
+        containers:
+        - env:
+          - name: HOST_NAME
+            value: teastore-auth
+          - name: REGISTRY_HOST
+            value: teastore-registry
+          image: descartesresearch/teastore-auth
+          imagePullPolicy: Always
+          name: teastore-auth
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-01-23T17:21:23Z"
+      lastUpdateTime: "2025-01-23T17:21:30Z"
+      message: ReplicaSet "teastore-auth-8877cbcc9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-02-12T16:22:46Z"
+      lastUpdateTime: "2025-02-12T16:22:46Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"teastore","run":"teastore-db"},"name":"teastore-db","namespace":"default"},"spec":{"selector":{"matchLabels":{"app":"teastore","run":"teastore-db"}},"template":{"metadata":{"labels":{"app":"teastore","run":"teastore-db"}},"spec":{"containers":[{"image":"descartesresearch/teastore-db","name":"teastore-db","ports":[{"containerPort":3306}]}]}}}}
+    creationTimestamp: "2025-01-23T17:21:23Z"
+    generation: 1
+    labels:
+      app: teastore
+      run: teastore-db
+    name: teastore-db
+    namespace: default
+    resourceVersion: "483591"
+    uid: 3aeb260d-a7eb-42af-aa91-cede076d247c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: teastore
+        run: teastore-db
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: teastore
+          run: teastore-db
+      spec:
+        containers:
+        - image: descartesresearch/teastore-db
+          imagePullPolicy: Always
+          name: teastore-db
+          ports:
+          - containerPort: 3306
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-01-23T17:21:23Z"
+      lastUpdateTime: "2025-01-23T17:21:29Z"
+      message: ReplicaSet "teastore-db-7685d7b587" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-02-12T16:04:46Z"
+      lastUpdateTime: "2025-02-12T16:04:46Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"teastore","run":"teastore-image"},"name":"teastore-image","namespace":"default"},"spec":{"selector":{"matchLabels":{"app":"teastore","run":"teastore-image"}},"template":{"metadata":{"labels":{"app":"teastore","run":"teastore-image"}},"spec":{"containers":[{"env":[{"name":"HOST_NAME","value":"teastore-image"},{"name":"REGISTRY_HOST","value":"teastore-registry"}],"image":"descartesresearch/teastore-image","name":"teastore-image","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2025-01-23T17:21:23Z"
+    generation: 1
+    labels:
+      app: teastore
+      run: teastore-image
+    name: teastore-image
+    namespace: default
+    resourceVersion: "485536"
+    uid: 9380a266-9c29-4ce2-bc81-46dd102b9d0b
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: teastore
+        run: teastore-image
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: teastore
+          run: teastore-image
+      spec:
+        containers:
+        - env:
+          - name: HOST_NAME
+            value: teastore-image
+          - name: REGISTRY_HOST
+            value: teastore-registry
+          image: descartesresearch/teastore-image
+          imagePullPolicy: Always
+          name: teastore-image
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-01-23T17:21:23Z"
+      lastUpdateTime: "2025-01-23T17:21:32Z"
+      message: ReplicaSet "teastore-image-6b9796d7c7" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-02-12T16:46:47Z"
+      lastUpdateTime: "2025-02-12T16:46:47Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"teastore","run":"teastore-persistence"},"name":"teastore-persistence","namespace":"default"},"spec":{"selector":{"matchLabels":{"app":"teastore","run":"teastore-persistence"}},"template":{"metadata":{"labels":{"app":"teastore","run":"teastore-persistence"}},"spec":{"containers":[{"env":[{"name":"HOST_NAME","value":"teastore-persistence"},{"name":"REGISTRY_HOST","value":"teastore-registry"},{"name":"DB_HOST","value":"teastore-db"},{"name":"DB_PORT","value":"3306"}],"image":"descartesresearch/teastore-persistence","name":"teastore-persistence","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2025-01-23T17:21:23Z"
+    generation: 1
+    labels:
+      app: teastore
+      run: teastore-persistence
+    name: teastore-persistence
+    namespace: default
+    resourceVersion: "483582"
+    uid: 68694e5d-4ee5-4e54-a2d8-0a40afec6bfd
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: teastore
+        run: teastore-persistence
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: teastore
+          run: teastore-persistence
+      spec:
+        containers:
+        - env:
+          - name: HOST_NAME
+            value: teastore-persistence
+          - name: REGISTRY_HOST
+            value: teastore-registry
+          - name: DB_HOST
+            value: teastore-db
+          - name: DB_PORT
+            value: "3306"
+          image: descartesresearch/teastore-persistence
+          imagePullPolicy: Always
+          name: teastore-persistence
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-01-23T17:21:23Z"
+      lastUpdateTime: "2025-01-23T17:21:27Z"
+      message: ReplicaSet "teastore-persistence-7d6bcb6b96" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-02-12T16:04:46Z"
+      lastUpdateTime: "2025-02-12T16:04:46Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"teastore","run":"teastore-recommender"},"name":"teastore-recommender","namespace":"default"},"spec":{"selector":{"matchLabels":{"app":"teastore","run":"teastore-recommender"}},"template":{"metadata":{"labels":{"app":"teastore","run":"teastore-recommender"}},"spec":{"containers":[{"env":[{"name":"HOST_NAME","value":"teastore-recommender"},{"name":"REGISTRY_HOST","value":"teastore-registry"}],"image":"descartesresearch/teastore-recommender","name":"teastore-recommender","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2025-01-23T17:21:23Z"
+    generation: 1
+    labels:
+      app: teastore
+      run: teastore-recommender
+    name: teastore-recommender
+    namespace: default
+    resourceVersion: "484625"
+    uid: c6b28ceb-9bc0-4ec6-afb0-c46948732454
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: teastore
+        run: teastore-recommender
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: teastore
+          run: teastore-recommender
+      spec:
+        containers:
+        - env:
+          - name: HOST_NAME
+            value: teastore-recommender
+          - name: REGISTRY_HOST
+            value: teastore-registry
+          image: descartesresearch/teastore-recommender
+          imagePullPolicy: Always
+          name: teastore-recommender
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-01-23T17:21:23Z"
+      lastUpdateTime: "2025-01-23T17:21:31Z"
+      message: ReplicaSet "teastore-recommender-6b67599fb9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-02-12T16:20:03Z"
+      lastUpdateTime: "2025-02-12T16:20:03Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"teastore","run":"teastore-registry"},"name":"teastore-registry","namespace":"default"},"spec":{"selector":{"matchLabels":{"app":"teastore","run":"teastore-registry"}},"template":{"metadata":{"labels":{"app":"teastore","run":"teastore-registry"}},"spec":{"containers":[{"image":"descartesresearch/teastore-registry","name":"teastore-registry","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2025-01-23T17:21:23Z"
+    generation: 1
+    labels:
+      app: teastore
+      run: teastore-registry
+    name: teastore-registry
+    namespace: default
+    resourceVersion: "483687"
+    uid: 4d1e27da-bc10-4e39-92d2-c2fd4d2fdd95
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: teastore
+        run: teastore-registry
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: teastore
+          run: teastore-registry
+      spec:
+        containers:
+        - image: descartesresearch/teastore-registry
+          imagePullPolicy: Always
+          name: teastore-registry
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-01-23T17:21:23Z"
+      lastUpdateTime: "2025-01-23T17:21:26Z"
+      message: ReplicaSet "teastore-registry-69c86867cd" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-02-12T16:07:02Z"
+      lastUpdateTime: "2025-02-12T16:07:02Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"teastore","run":"teastore-webui"},"name":"teastore-webui","namespace":"default"},"spec":{"selector":{"matchLabels":{"app":"teastore","run":"teastore-webui"}},"template":{"metadata":{"labels":{"app":"teastore","run":"teastore-webui"}},"spec":{"containers":[{"env":[{"name":"HOST_NAME","value":"teastore-webui"},{"name":"REGISTRY_HOST","value":"teastore-registry"}],"image":"descartesresearch/teastore-webui","name":"teastore-webui","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2025-01-23T17:21:23Z"
+    generation: 1
+    labels:
+      app: teastore
+      run: teastore-webui
+    name: teastore-webui
+    namespace: default
+    resourceVersion: "484419"
+    uid: 83916ff6-098b-4f2f-9688-fe36e02088a3
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: teastore
+        run: teastore-webui
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: teastore
+          run: teastore-webui
+      spec:
+        containers:
+        - env:
+          - name: HOST_NAME
+            value: teastore-webui
+          - name: REGISTRY_HOST
+            value: teastore-registry
+          image: descartesresearch/teastore-webui
+          imagePullPolicy: Always
+          name: teastore-webui
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-01-23T17:21:23Z"
+      lastUpdateTime: "2025-01-23T17:21:33Z"
+      message: ReplicaSet "teastore-webui-59f448d7f5" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-02-12T16:16:30Z"
+      lastUpdateTime: "2025-02-12T16:16:30Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""

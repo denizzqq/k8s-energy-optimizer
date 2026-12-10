@@ -1,0 +1,2 @@
+config_id,buffer_size,thread_pool_size,cache_size,io_timeout,connection_pool_size,energy_consumption,cpu_usage,memory_usage
+optimized,4096.0,4.0,1048576.0,200.0,5.0,39.56467843188092,0.8783784742486378,4139282432.0

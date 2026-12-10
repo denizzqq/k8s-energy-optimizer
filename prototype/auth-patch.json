@@ -1,0 +1,1 @@
+{"spec": {"template": {"spec": {"containers": [{"name": "teastore-auth", "envFrom": [{"configMapRef": {"name": "teastore-optimized-config"}}]}]}}}}

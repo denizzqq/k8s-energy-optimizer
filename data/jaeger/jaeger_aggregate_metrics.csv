@@ -1,0 +1,2 @@
+service_name,num_traces,avg_duration_ms,p95_duration_ms,max_duration_ms,error_rate,timestamp
+tools.descartes.teastore.persistence,100,178.86762,525.6962,1734.38,0.0,2025-05-04T22:17:10.981289

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+myenv/
+
+# macOS
+.DS_Store
+
+# Temporary API responses written during metric collection
+response.json
+cpu_response.json
+memory_response.json
+
+# Outputs of a new optimization run (thesis results live in results/bayesian and results/mle)
+results/energy_optimization_comparison.png
+results/energy_optimization_high_comparison.png
+results/optimization_report.txt
+results/optimization_report_high.txt
+
+# Downloaded by the pods' init container, not stored in the repo
+opentelemetry-javaagent.jar

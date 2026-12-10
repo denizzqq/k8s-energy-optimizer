@@ -1,0 +1,2 @@
+energy_consumption,cpu_usage,memory_usage,timestamp,cache_size,io_timeout,buffer_size,connection_pool_size,thread_pool_size,avg_response_time_ms,p95_response_time_ms,error_rate
+55.11578569126533,2193.170491,4138565632.0,2025-04-30T17:35:49.064826,1048576,300,8192,10,4,311.47805,1410.3732499999996,0.0
